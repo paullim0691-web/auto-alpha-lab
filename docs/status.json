@@ -1,619 +1,305 @@
 {
-  "updated_at_utc": "2026-12-18T01:03:03.321129+00:00",
+  "updated_at_utc": "2026-12-19T00:55:24.859791+00:00",
   "phase": "PHASE_2_AUTONOMOUS_LIVE",
-  "regime": "HIGH_VOL_POS_CURVE",
+  "regime": "LOW_VOL_POS_CURVE",
   "data_meta": {
     "feed_used": "SIP_DELAYED",
     "valid_symbols": 100,
     "quarantined": [],
-    "start_date": "2023-09-05",
-    "end_date": "2026-12-17",
+    "start_date": "2023-09-06",
+    "end_date": "2026-12-18",
     "trading_days": 826
   },
   "fred_latest": {
     "DFF": {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "value": 4.14
     },
     "DGS10": {
-      "date": "2026-12-16",
-      "value": 4.9
+      "date": "2026-12-17",
+      "value": 4.99
     },
     "DGS2": {
-      "date": "2026-12-16",
-      "value": 4.71
+      "date": "2026-12-17",
+      "value": 4.81
     },
     "VIXCLS": {
-      "date": "2026-12-16",
-      "value": 23.77
+      "date": "2026-12-17",
+      "value": 20.38
     }
   },
   "evolution_summary": {
-    "tested": 101,
-    "passed": 8,
-    "winners": [
-      {
-        "strategy_id": "evo__sharpe_m_dafd663c",
-        "log_wealth": 0.38932480177520284,
-        "cagr": 0.1881827558741167,
-        "sharpe": 1.2112550508811732,
-        "deflated_sharpe": 0.5612191551097682,
-        "max_drawdown": -0.17088964566517018,
-        "avg_gross_exposure": 0.9112742658038825,
-        "pre_log_wealth": 0.3666324763291663,
-        "lockbox_log_wealth": 0.022692325446036787,
-        "lockbox_cagr": 0.09501635779685325,
-        "plateau_ok": true,
-        "passed": true
-      },
-      {
-        "strategy_id": "evo__sharpe_m_2fe5a304",
-        "log_wealth": 0.3648078957715549,
-        "cagr": 0.17535113533622426,
-        "sharpe": 1.1661542382526033,
-        "deflated_sharpe": 0.5341837467925489,
-        "max_drawdown": -0.15702328007060562,
-        "avg_gross_exposure": 0.8945619711299153,
-        "pre_log_wealth": 0.33496504535788063,
-        "lockbox_log_wealth": 0.02984285041367399,
-        "lockbox_cagr": 0.12678833163469982,
-        "plateau_ok": true,
-        "passed": true
-      },
-      {
-        "strategy_id": "evo__sharpe_m_daf978d5",
-        "log_wealth": 0.4061117470993848,
-        "cagr": 0.19704938630916025,
-        "sharpe": 1.2384596500220661,
-        "deflated_sharpe": 0.5759059847845154,
-        "max_drawdown": -0.18077036792627565,
-        "avg_gross_exposure": 0.9127675460428074,
-        "pre_log_wealth": 0.39861016448507525,
-        "lockbox_log_wealth": 0.0075015826143103,
-        "lockbox_cagr": 0.030461057222530563,
-        "plateau_ok": true,
-        "passed": true
-      },
-      {
-        "strategy_id": "evo__sharpe_m_daf978d5",
-        "log_wealth": 0.4061117470993848,
-        "cagr": 0.19704938630916025,
-        "sharpe": 1.2384596500220661,
-        "deflated_sharpe": 0.5759059847845154,
-        "max_drawdown": -0.18077036792627565,
-        "avg_gross_exposure": 0.9127675460428074,
-        "pre_log_wealth": 0.39861016448507525,
-        "lockbox_log_wealth": 0.0075015826143103,
-        "lockbox_cagr": 0.030461057222530563,
-        "plateau_ok": true,
-        "passed": true
-      },
-      {
-        "strategy_id": "evo__sharpe_m_6403a617",
-        "log_wealth": 0.56921871099696,
-        "cagr": 0.28672066715363975,
-        "sharpe": 1.6737273344082733,
-        "deflated_sharpe": 0.7985623590843339,
-        "max_drawdown": -0.1741036444009879,
-        "avg_gross_exposure": 0.9137257341961176,
-        "pre_log_wealth": 0.5597500439305577,
-        "lockbox_log_wealth": 0.00946866706640276,
-        "lockbox_cagr": 0.03860105504939404,
-        "plateau_ok": true,
-        "passed": true
-      }
-    ]
+    "tested": 100,
+    "passed": 0,
+    "winners": []
   },
   "llm_research": {
     "status": "OK",
-    "critique": "All three proposals differ from recent failures; they introduce VIX\u2011driven hedging, macro rotation, and inverse dual\u2011momentum, offering diversified risk controls.",
+    "critique": "All three proposals target the LOW_VOL_POS_CURVE failures: dual\u2011momentum adds inverse shorting to curb drawdowns, macro\u2011rotator switches to defensive assets on VIX spikes or negative SPY trend, and regime\u2011CS momentum raises the VIX trigger and adds a hedge, improving resilience during volatility spikes.",
     "evaluated": [
       {
-        "strategy_id": "llm__regime_c_79314bce",
-        "log_wealth": 0.7544491950514054,
-        "cagr": 0.39672771828095144,
-        "sharpe": 1.4068619650299392,
-        "deflated_sharpe": 0.6697565756856263,
-        "max_drawdown": -0.2174373281574049,
-        "avg_gross_exposure": 0.8940766550522646,
-        "pre_log_wealth": 0.8019456792727899,
-        "lockbox_log_wealth": -0.04749648422138504,
-        "lockbox_cagr": -0.17302923635390866,
+        "strategy_id": "llm__dual_mom_885c0140",
+        "log_wealth": 0.47322807632676944,
+        "cagr": 0.23316534506230058,
+        "sharpe": 1.0158149578711486,
+        "deflated_sharpe": 0.4479237416177958,
+        "max_drawdown": -0.16932470383285558,
+        "avg_gross_exposure": 0.9953542392566781,
+        "pre_log_wealth": 0.5487017467140175,
+        "lockbox_log_wealth": -0.07547367038724816,
+        "lockbox_cagr": -0.26058406507019916,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Momentum on stocks with VIX\u2011driven hedge to defensive assets, scaling out when volatility spikes"
+        "rationale": "Pure dual\u2011momentum on a 63\u2011day lookback captures the strongest upside while the inverse flag automatically shorts laggards, limiting drawdown in VIX spikes"
       },
       {
         "strategy_id": "llm__macro_ro_924e52a8",
-        "log_wealth": 0.05771941435605847,
-        "cagr": 0.025892437053891326,
-        "sharpe": 0.24187272000586496,
-        "deflated_sharpe": 0.09864442904973908,
-        "max_drawdown": -0.36919997833788953,
+        "log_wealth": 0.030964475646036077,
+        "cagr": 0.013808079586792976,
+        "sharpe": 0.20462894414567465,
+        "deflated_sharpe": 0.08905997653155945,
+        "max_drawdown": -0.36955414944367393,
         "avg_gross_exposure": 0.8475609756097561,
-        "pre_log_wealth": 0.2786732959495657,
-        "lockbox_log_wealth": -0.22095388159350732,
-        "lockbox_cagr": -0.5867966880388904,
+        "pre_log_wealth": 0.29922465133127263,
+        "lockbox_log_wealth": -0.26826017568523586,
+        "lockbox_cagr": -0.6580328854197529,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Macro\u2011rotator that flips between risk\u2011on ETFs and safe havens when VIX exceeds threshold or SPY trends down"
+        "rationale": "Macro\u2011rotator that flips to SHY/GLD/UUP/SH/PSQ when VIX >22 or SPY trend turns negative, preserving capital in sell\u2011offs"
       },
       {
-        "strategy_id": "llm__dual_mom_8490278c",
-        "log_wealth": 0.37633268419374316,
-        "cagr": 0.18136560979051297,
-        "sharpe": 0.8119584130269363,
-        "deflated_sharpe": 0.3359855576450642,
-        "max_drawdown": -0.202489369281324,
-        "avg_gross_exposure": 0.9930313588850174,
-        "pre_log_wealth": 0.4237240658817111,
-        "lockbox_log_wealth": -0.04739138168796762,
-        "lockbox_cagr": -0.1726814963730392,
+        "strategy_id": "llm__regime_c_ed321f3a",
+        "log_wealth": 0.19723663868116556,
+        "cagr": 0.0912814045133643,
+        "sharpe": 0.5561329745122143,
+        "deflated_sharpe": 0.20912085120679208,
+        "max_drawdown": -0.1370907569060955,
+        "avg_gross_exposure": 0.8946562135882965,
+        "pre_log_wealth": 0.1799161926103818,
+        "lockbox_log_wealth": 0.017320446070783438,
+        "lockbox_cagr": 0.07173816557375412,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Dual\u2011momentum on a broad lookback with inverse exposure to capture sharp down moves, limiting each leg to 50% weight"
+        "rationale": "Regime\u2011CS momentum on ETFs with higher vix trigger and aggressive hedge to stay long the bull curve but rotate defensively when volatility spikes"
       }
     ]
   },
   "paper_execution": {
-    "trade_date": "2026-12-17",
-    "account_equity": 99208.99,
-    "target_gross_leverage": 1.1393,
-    "target_net_exposure": 1.1393,
+    "trade_date": "2026-12-18",
+    "account_equity": 99370.93,
+    "target_gross_leverage": 1.2229,
+    "target_net_exposure": 1.2229,
     "kelly_weights": {
-      "evo__sharpe_m_6403a617": 0.0,
-      "evo__sharpe_m_a24d13ab": 0.6869,
-      "llm__regime_c_32be3070": 0.0,
-      "llm__regime_c_837d3e29": 0.0,
-      "evo__regime_c_d5abf9e0": 0.0,
+      "evo__sharpe_m_a24d13ab": 0.7876,
       "evo__sharpe_m_d6108c7a": 0.0,
-      "evo__composit_8d89cbc6": 0.0,
-      "llm__regime_c_20345e32": 0.0,
-      "evo__sharpe_m_daf978d5": 0.0,
-      "evo__composit_cead5ca2": 0.0,
       "evo__sharpe_m_dafd663c": 0.0,
-      "evo__regime_c_32be3070": 0.0,
-      "llm__regime_c_5cab6c7a": 0.0,
       "evo__sharpe_m_2fe5a304": 0.0,
-      "evo__regime_c_176a0a27": 0.0,
-      "evo__composit_4a660bdf": 0.0,
-      "evo__regime_c_7c1416c2": 0.0,
-      "evo__regime_c_a9eedd9c": 1.3013,
-      "evo__composit_9aa97fb9": 0.0
+      "evo__regime_c_7c1416c2": 1.2119
     },
     "surviving_strategies": [
       {
-        "strategy_id": "evo__sharpe_m_6403a617",
-        "origin": "evo_math",
-        "cusum": 11.4641,
-        "log_wealth": 0.56921871099696,
-        "cagr": 0.28672066715363975,
-        "sharpe": 1.6737273344082733,
-        "deflated_sharpe": 0.9751823360681333,
-        "max_drawdown": -0.1741036444009879,
-        "avg_gross_exposure": 0.9137257341961176,
-        "pre_log_wealth": 0.5597500439305577,
-        "lockbox_log_wealth": 0.00946866706640276,
-        "lockbox_cagr": 0.03860105504939404
-      },
-      {
         "strategy_id": "evo__sharpe_m_a24d13ab",
         "origin": "evo_math",
-        "cusum": 10.2728,
-        "log_wealth": 0.389682805050132,
-        "cagr": 0.1883711611017549,
-        "sharpe": 1.2478031813517902,
-        "deflated_sharpe": 0.8901323836322086,
-        "max_drawdown": -0.09884309778578648,
-        "avg_gross_exposure": 0.9427409988385598,
-        "pre_log_wealth": 0.3818758734535517,
-        "lockbox_log_wealth": 0.0078069315965801495,
-        "lockbox_cagr": 0.031720427100957016
-      },
-      {
-        "strategy_id": "llm__regime_c_32be3070",
-        "origin": "llm_ai",
-        "cusum": 9.761,
-        "log_wealth": 0.7601488244116523,
-        "cagr": 0.4002578823773957,
-        "sharpe": 1.372277558147677,
-        "deflated_sharpe": 0.9339594770913813,
-        "max_drawdown": -0.223378578450126,
-        "avg_gross_exposure": 0.8975609756097562,
-        "pre_log_wealth": 0.7577540643772229,
-        "lockbox_log_wealth": 0.0023947600344297677,
-        "lockbox_cagr": 0.009625065986462733
-      },
-      {
-        "strategy_id": "llm__regime_c_837d3e29",
-        "origin": "llm_ai",
-        "cusum": 9.2377,
-        "log_wealth": 0.7588687897608524,
-        "cagr": 0.3994642946722806,
-        "sharpe": 1.371825477425419,
-        "deflated_sharpe": 0.9338844029261245,
-        "max_drawdown": -0.20603628169965627,
-        "avg_gross_exposure": 0.872822299651568,
-        "pre_log_wealth": 0.7488281297424285,
-        "lockbox_log_wealth": 0.010040660018425037,
-        "lockbox_cagr": 0.04098006549981292
-      },
-      {
-        "strategy_id": "evo__regime_c_d5abf9e0",
-        "origin": "evo_math",
-        "cusum": 10.849,
-        "log_wealth": 0.6478137000169512,
-        "cagr": 0.33229789067190163,
-        "sharpe": 1.3359217735021582,
-        "deflated_sharpe": 0.9229613043879605,
-        "max_drawdown": -0.19808131717841626,
-        "avg_gross_exposure": 0.8847560975609756,
-        "pre_log_wealth": 0.6291244401846101,
-        "lockbox_log_wealth": 0.018689259832340873,
-        "lockbox_cagr": 0.07762229923957786
+        "cusum": 10.1564,
+        "log_wealth": 0.3890636988980169,
+        "cagr": 0.18804536494298918,
+        "sharpe": 1.246857767595272,
+        "deflated_sharpe": 0.88983710141072,
+        "max_drawdown": -0.09884296979892981,
+        "avg_gross_exposure": 0.9424506387921022,
+        "pre_log_wealth": 0.38151799875432807,
+        "lockbox_log_wealth": 0.007545700143687763,
+        "lockbox_cagr": 0.03064291885248771
       },
       {
         "strategy_id": "evo__sharpe_m_d6108c7a",
         "origin": "evo_math",
-        "cusum": 6.7752,
-        "log_wealth": 0.3813552351296821,
-        "cagr": 0.183996362703293,
-        "sharpe": 1.1947117415478068,
-        "deflated_sharpe": 0.8951040959829397,
-        "max_drawdown": -0.16014916153763437,
-        "avg_gross_exposure": 0.8982827277252363,
-        "pre_log_wealth": 0.364171849903457,
-        "lockbox_log_wealth": 0.017183385226225267,
-        "lockbox_cagr": 0.07115075325844833
-      },
-      {
-        "strategy_id": "evo__composit_8d89cbc6",
-        "origin": "evo_math",
-        "cusum": 11.9689,
-        "log_wealth": 0.62086377524175,
-        "cagr": 0.3164905811285803,
-        "sharpe": 1.6029168482294294,
-        "deflated_sharpe": 0.9640687881253597,
-        "max_drawdown": -0.14889938392716862,
-        "avg_gross_exposure": 0.8694437531110004,
-        "pre_log_wealth": 0.6060498579912532,
-        "lockbox_log_wealth": 0.014813917250496285,
-        "lockbox_cagr": 0.06104648275990021
-      },
-      {
-        "strategy_id": "llm__regime_c_20345e32",
-        "origin": "llm_ai",
-        "cusum": 10.9216,
-        "log_wealth": 0.7632339503622226,
-        "cagr": 0.40217242893409044,
-        "sharpe": 1.3254709353635725,
-        "deflated_sharpe": 0.9242078694707659,
-        "max_drawdown": -0.20609718520938114,
-        "avg_gross_exposure": 0.880836236933798,
-        "pre_log_wealth": 0.7653084807723466,
-        "lockbox_log_wealth": -0.0020745304101248514,
-        "lockbox_cagr": -0.008263787265030409
-      },
-      {
-        "strategy_id": "evo__sharpe_m_daf978d5",
-        "origin": "evo_math",
-        "cusum": 8.7578,
-        "log_wealth": 0.4061117470993848,
-        "cagr": 0.19704938630916025,
-        "sharpe": 1.2384596500220661,
-        "deflated_sharpe": 0.90472087950964,
-        "max_drawdown": -0.18077036792627565,
-        "avg_gross_exposure": 0.9127675460428074,
-        "pre_log_wealth": 0.39861016448507525,
-        "lockbox_log_wealth": 0.0075015826143103,
-        "lockbox_cagr": 0.030461057222530563
-      },
-      {
-        "strategy_id": "evo__composit_cead5ca2",
-        "origin": "evo_math",
-        "cusum": 12.0734,
-        "log_wealth": 0.6830139230171395,
-        "cagr": 0.35323056207299586,
-        "sharpe": 1.5767949366791725,
-        "deflated_sharpe": 0.962449438608867,
-        "max_drawdown": -0.15724221028466534,
-        "avg_gross_exposure": 0.8971005475360875,
-        "pre_log_wealth": 0.6782750208711643,
-        "lockbox_log_wealth": 0.004738902145975575,
-        "lockbox_cagr": 0.019136406704948872
+        "cusum": 6.0923,
+        "log_wealth": 0.3842001741211404,
+        "cagr": 0.1854891063400339,
+        "sharpe": 1.202672013096438,
+        "deflated_sharpe": 0.8971922747748489,
+        "max_drawdown": -0.1601332313186038,
+        "avg_gross_exposure": 0.8980338476854156,
+        "pre_log_wealth": 0.3804836773400619,
+        "lockbox_log_wealth": 0.0037164967810790596,
+        "lockbox_cagr": 0.014977035509815106
       },
       {
         "strategy_id": "evo__sharpe_m_dafd663c",
         "origin": "evo_math",
-        "cusum": 5.4061,
-        "log_wealth": 0.38932480177520284,
-        "cagr": 0.1881827558741167,
-        "sharpe": 1.2112550508811732,
-        "deflated_sharpe": 0.9015060026555833,
-        "max_drawdown": -0.17088964566517018,
-        "avg_gross_exposure": 0.9112742658038825,
-        "pre_log_wealth": 0.3666324763291663,
-        "lockbox_log_wealth": 0.022692325446036787,
-        "lockbox_cagr": 0.09501635779685325
-      },
-      {
-        "strategy_id": "evo__regime_c_32be3070",
-        "origin": "evo_math",
-        "cusum": 9.761,
-        "log_wealth": 0.7601488244116523,
-        "cagr": 0.4002578823773957,
-        "sharpe": 1.372277558147677,
-        "deflated_sharpe": 0.9339594770913813,
-        "max_drawdown": -0.223378578450126,
-        "avg_gross_exposure": 0.8975609756097562,
-        "pre_log_wealth": 0.7577540643772229,
-        "lockbox_log_wealth": 0.0023947600344297677,
-        "lockbox_cagr": 0.009625065986462733
-      },
-      {
-        "strategy_id": "llm__regime_c_5cab6c7a",
-        "origin": "llm_ai",
-        "cusum": 10.173,
-        "log_wealth": 0.7966687753079315,
-        "cagr": 0.42308985141999056,
-        "sharpe": 1.4375027993012643,
-        "deflated_sharpe": 0.9451183036378762,
-        "max_drawdown": -0.2081019648918746,
-        "avg_gross_exposure": 0.8847560975609755,
-        "pre_log_wealth": 0.7910762315387859,
-        "lockbox_log_wealth": 0.005592543769144844,
-        "lockbox_cagr": 0.02262226368910225
+        "cusum": 3.3688,
+        "log_wealth": 0.3985126803546414,
+        "cagr": 0.19302749805798292,
+        "sharpe": 1.2359555636077069,
+        "deflated_sharpe": 0.9077259548614209,
+        "max_drawdown": -0.1708860801742096,
+        "avg_gross_exposure": 0.9113987058237931,
+        "pre_log_wealth": 0.3827680663360782,
+        "lockbox_log_wealth": 0.015744614018563308,
+        "lockbox_cagr": 0.0650038946193221
       },
       {
         "strategy_id": "evo__sharpe_m_2fe5a304",
         "origin": "evo_math",
-        "cusum": 4.4613,
-        "log_wealth": 0.3648078957715549,
-        "cagr": 0.17535113533622426,
-        "sharpe": 1.1661542382526033,
-        "deflated_sharpe": 0.8865636013165679,
-        "max_drawdown": -0.15702328007060562,
-        "avg_gross_exposure": 0.8945619711299153,
-        "pre_log_wealth": 0.33496504535788063,
-        "lockbox_log_wealth": 0.02984285041367399,
-        "lockbox_cagr": 0.12678833163469982
-      },
-      {
-        "strategy_id": "evo__regime_c_176a0a27",
-        "origin": "evo_math",
-        "cusum": 9.2377,
-        "log_wealth": 0.7588687897608524,
-        "cagr": 0.3994642946722806,
-        "sharpe": 1.371825477425419,
-        "deflated_sharpe": 0.9338844029261245,
-        "max_drawdown": -0.20603628169965627,
-        "avg_gross_exposure": 0.872822299651568,
-        "pre_log_wealth": 0.7488281297424285,
-        "lockbox_log_wealth": 0.010040660018425037,
-        "lockbox_cagr": 0.04098006549981292
-      },
-      {
-        "strategy_id": "evo__composit_4a660bdf",
-        "origin": "evo_math",
-        "cusum": 11.8958,
-        "log_wealth": 0.6982105399988688,
-        "cagr": 0.36236894343140325,
-        "sharpe": 1.6608821683988297,
-        "deflated_sharpe": 0.9713764827091849,
-        "max_drawdown": -0.15943632853789003,
-        "avg_gross_exposure": 0.8992409158785465,
-        "pre_log_wealth": 0.6897823371467383,
-        "lockbox_log_wealth": 0.008428202852130137,
-        "lockbox_cagr": 0.034287528492927155
+        "cusum": 3.9725,
+        "log_wealth": 0.36559210725057206,
+        "cagr": 0.17575942136685208,
+        "sharpe": 1.1684689771406256,
+        "deflated_sharpe": 0.8872040970103958,
+        "max_drawdown": -0.15701597184996097,
+        "avg_gross_exposure": 0.8943130910900946,
+        "pre_log_wealth": 0.35326273917158246,
+        "lockbox_log_wealth": 0.012329368078989612,
+        "lockbox_cagr": 0.05055381955780236
       },
       {
         "strategy_id": "evo__regime_c_7c1416c2",
         "origin": "evo_math",
-        "cusum": 7.0674,
-        "log_wealth": 0.6813826686501233,
-        "cagr": 0.3522532688438451,
-        "sharpe": 1.2156432383527613,
-        "deflated_sharpe": 0.897263383872358,
-        "max_drawdown": -0.2327632207334731,
-        "avg_gross_exposure": 0.8736933797909407,
-        "pre_log_wealth": 0.6252994243010958,
-        "lockbox_log_wealth": 0.05608324434902749,
-        "lockbox_cagr": 0.2514876671620494
-      },
-      {
-        "strategy_id": "evo__regime_c_a9eedd9c",
-        "origin": "evo_math",
-        "cusum": 10.0296,
-        "log_wealth": 0.7309445734245396,
-        "cagr": 0.3822635056803185,
-        "sharpe": 1.2565627912997261,
-        "deflated_sharpe": 0.9093605453784285,
-        "max_drawdown": -0.2389169193796371,
-        "avg_gross_exposure": 0.8855400696864111,
-        "pre_log_wealth": 0.7128911590684802,
-        "lockbox_log_wealth": 0.018053414356059436,
-        "lockbox_cagr": 0.0748849766870534
-      },
-      {
-        "strategy_id": "evo__composit_9aa97fb9",
-        "origin": "evo_math",
-        "cusum": 11.3008,
-        "log_wealth": 0.6426349722920378,
-        "cagr": 0.32924567831316587,
-        "sharpe": 1.4421535854643892,
-        "deflated_sharpe": 0.9444789211843634,
-        "max_drawdown": -0.16982610050441438,
-        "avg_gross_exposure": 0.8996329019412643,
-        "pre_log_wealth": 0.6404572483181176,
-        "lockbox_log_wealth": 0.002177723973920081,
-        "lockbox_cagr": 0.008748946153028792
+        "cusum": 9.0378,
+        "log_wealth": 0.6647888765256341,
+        "cagr": 0.3423518575502069,
+        "sharpe": 1.1897396095928603,
+        "deflated_sharpe": 0.8905498873228217,
+        "max_drawdown": -0.232763220733473,
+        "avg_gross_exposure": 0.872822299651568,
+        "pre_log_wealth": 0.6654697220838771,
+        "lockbox_log_wealth": -0.000680845558243195,
+        "lockbox_cagr": -0.0027196771917570306
       }
     ],
     "retired_now": [
-      "evo__sharpe_m_198c25f0",
-      "evo__sharpe_m_150a1a82",
-      "evo__regime_c_aad3f8c6"
+      "llm__regime_c_32be3070",
+      "llm__regime_c_837d3e29",
+      "evo__regime_c_d5abf9e0",
+      "evo__composit_8d89cbc6",
+      "llm__regime_c_20345e32",
+      "evo__sharpe_m_daf978d5",
+      "evo__composit_cead5ca2",
+      "evo__regime_c_32be3070",
+      "llm__regime_c_5cab6c7a",
+      "evo__regime_c_176a0a27",
+      "evo__composit_4a660bdf",
+      "evo__regime_c_a9eedd9c",
+      "evo__composit_9aa97fb9"
     ],
     "orders_submitted": [
       {
-        "symbol": "AAPL",
-        "side": "sell",
-        "qty": 1.0,
-        "status": "accepted",
-        "order_id": "64286667-fdf2-4f44-ad81-bb2eb94aea3d"
-      },
-      {
-        "symbol": "NEM",
-        "side": "sell",
-        "qty": 6.0,
-        "status": "accepted",
-        "order_id": "4297dae6-fca8-4326-932d-afe2de54eebd"
-      },
-      {
-        "symbol": "PSQ",
-        "side": "sell",
-        "qty": 904.0,
-        "status": "accepted",
-        "order_id": "69ecfa3d-3f80-4e8f-9329-976d63c72918"
-      },
-      {
-        "symbol": "SHY",
-        "side": "sell",
-        "qty": 355.0,
-        "status": "accepted",
-        "order_id": "ee0237fe-6145-4d10-a123-ae7100d3dcfe"
-      },
-      {
-        "symbol": "VRTX",
-        "side": "sell",
-        "qty": 0.5201,
-        "status": "accepted",
-        "order_id": "7a8fa61b-6331-4018-b8e0-ee5a40092631"
-      },
-      {
-        "symbol": "WMT",
-        "side": "sell",
-        "qty": 3.0,
-        "status": "accepted",
-        "order_id": "81bd1895-a2d2-4649-a6cd-2938032aedf4"
-      },
-      {
         "symbol": "ABNB",
-        "side": "buy",
-        "qty": 5.0,
+        "side": "sell",
+        "qty": 4.0,
         "status": "accepted",
-        "order_id": "bf78cd06-b97c-446a-9a1b-38626ac4c78b"
+        "order_id": "9c8d821f-d3bc-497b-9dc6-459ceff6aae2"
       },
       {
         "symbol": "COST",
-        "side": "buy",
-        "qty": 2.0,
+        "side": "sell",
+        "qty": 1.0,
         "status": "accepted",
-        "order_id": "111793d2-b107-47f9-9254-6e238fc34a3b"
+        "order_id": "c1b5db3f-08bb-4f76-9e1d-b989ef211418"
       },
       {
         "symbol": "CRWD",
-        "side": "buy",
+        "side": "sell",
         "qty": 2.0,
         "status": "accepted",
-        "order_id": "a7c274cb-6d0f-44ec-904e-e76f6c48758b"
+        "order_id": "b5ea62d7-8bdf-40a6-b93a-11b81e52fbc5"
       },
       {
         "symbol": "DIS",
-        "side": "buy",
-        "qty": 13.0,
+        "side": "sell",
+        "qty": 10.0,
         "status": "accepted",
-        "order_id": "c091901f-9c40-443a-a580-1e5c47d061d6"
-      },
-      {
-        "symbol": "LLY",
-        "side": "buy",
-        "qty": 0.202,
-        "status": "accepted",
-        "order_id": "90c2db99-22f1-4b68-8835-21c4b646b714"
+        "order_id": "fe5406f2-06d1-4bd4-887a-91bc8b3a35f3"
       },
       {
         "symbol": "META",
-        "side": "buy",
+        "side": "sell",
         "qty": 1.0,
         "status": "accepted",
-        "order_id": "106ee5d9-1a09-48bc-bab4-1ee4e215978d"
+        "order_id": "a08556c4-bda1-4222-bb27-77efe74235ef"
       },
       {
         "symbol": "NET",
-        "side": "buy",
-        "qty": 2.0,
+        "side": "sell",
+        "qty": 1.0,
         "status": "accepted",
-        "order_id": "1498f81f-9840-4506-be41-998b9a3b967c"
+        "order_id": "a09aaa4d-8a23-4f6b-9762-ee91265accf8"
       },
       {
         "symbol": "PANW",
-        "side": "buy",
+        "side": "sell",
         "qty": 1.0,
         "status": "accepted",
-        "order_id": "19c833bb-d29d-488c-b7a1-f2f493768dbc"
+        "order_id": "bc776c0f-e19c-4913-b608-e827a11c8048"
       },
       {
         "symbol": "PLTR",
-        "side": "buy",
+        "side": "sell",
         "qty": 3.0,
         "status": "accepted",
-        "order_id": "cf09a20d-c23b-40c6-aefc-cd26aab004f7"
-      },
-      {
-        "symbol": "REGN",
-        "side": "buy",
-        "qty": 0.1975,
-        "status": "accepted",
-        "order_id": "5f8f7a74-5765-4154-89d9-61033c0f230a"
+        "order_id": "e896089d-2fb5-4551-9cbb-00289fae5576"
       },
       {
         "symbol": "TSLA",
-        "side": "buy",
+        "side": "sell",
         "qty": 2.0,
         "status": "accepted",
-        "order_id": "71bde107-a9d0-4155-95c7-d7416d59e876"
+        "order_id": "461de2ca-f8e9-43aa-88d3-a51103eb5c7d"
       },
       {
         "symbol": "UUP",
-        "side": "buy",
-        "qty": 1459.0,
+        "side": "sell",
+        "qty": 69.0,
         "status": "accepted",
-        "order_id": "701a8d64-a20f-4ec1-ba8e-147f4042d259"
+        "order_id": "95db83a5-349d-4f24-894a-d27084dd1748"
+      },
+      {
+        "symbol": "ANET",
+        "side": "buy",
+        "qty": 2.0,
+        "status": "accepted",
+        "order_id": "50fa606f-c1ba-4f06-b467-a2c3372a9711"
+      },
+      {
+        "symbol": "SHY",
+        "side": "buy",
+        "qty": 58.0,
+        "status": "accepted",
+        "order_id": "b780feee-b273-43cf-b867-98b88c0cdde1"
+      },
+      {
+        "symbol": "XLRE",
+        "side": "buy",
+        "qty": 294.0,
+        "status": "accepted",
+        "order_id": "bcf76cbe-cd71-44e3-80e2-51f337278a26"
       }
     ],
     "current_positions": {
-      "AAPL": 1.0,
-      "ABNB": 4.0,
-      "COST": 1.0,
-      "CRWD": 2.0,
-      "DIS": 11.0,
-      "LLY": 0.798,
-      "META": 1.0,
-      "NEM": 6.0,
-      "PANW": 1.0,
-      "PLTR": 3.0,
-      "PSQ": 904.0,
-      "REGN": 0.8025,
-      "SHY": 731.0,
-      "TSLA": 1.0,
-      "UUP": 617.0,
-      "VRTX": 0.5201,
-      "WMT": 3.0
+      "ABNB": 9.0,
+      "COST": 3.0,
+      "CRWD": 4.0,
+      "DIS": 24.0,
+      "LLY": 1.0,
+      "META": 2.0,
+      "NET": 2.0,
+      "PANW": 2.0,
+      "PLTR": 6.0,
+      "REGN": 1.0,
+      "SHY": 376.0,
+      "TSLA": 3.0,
+      "UUP": 2076.0
     },
     "top_targets": {
-      "ABNB": 0.0169,
-      "COST": 0.0359,
-      "CRWD": 0.0104,
-      "DIS": 0.0315,
-      "LLY": 0.0229,
-      "META": 0.0164,
-      "PANW": 0.0106,
-      "PLTR": 0.0122,
-      "REGN": 0.0177,
-      "SHY": 0.3091,
-      "TSLA": 0.0122,
-      "UUP": 0.635
+      "ABNB": 0.0101,
+      "COST": 0.021,
+      "DIS": 0.0185,
+      "LLY": 0.0137,
+      "REGN": 0.0106,
+      "SHY": 0.3544,
+      "UUP": 0.616,
+      "XLRE": 0.1313
     }
   }
 }
