@@ -1,305 +1,301 @@
 {
-  "updated_at_utc": "2026-12-19T00:55:24.859791+00:00",
+  "updated_at_utc": "2026-12-22T02:54:05.354772+00:00",
   "phase": "PHASE_2_AUTONOMOUS_LIVE",
   "regime": "LOW_VOL_POS_CURVE",
   "data_meta": {
     "feed_used": "SIP_DELAYED",
     "valid_symbols": 100,
     "quarantined": [],
-    "start_date": "2023-09-06",
-    "end_date": "2026-12-18",
-    "trading_days": 826
+    "start_date": "2023-09-11",
+    "end_date": "2026-12-21",
+    "trading_days": 824
   },
   "fred_latest": {
     "DFF": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "value": 4.14
     },
     "DGS10": {
-      "date": "2026-12-17",
-      "value": 4.99
+      "date": "2026-12-18",
+      "value": 4.98
     },
     "DGS2": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "value": 4.81
     },
     "VIXCLS": {
-      "date": "2026-12-17",
-      "value": 20.38
+      "date": "2026-12-18",
+      "value": 17.39
     }
   },
   "evolution_summary": {
-    "tested": 100,
-    "passed": 0,
-    "winners": []
+    "tested": 101,
+    "passed": 1,
+    "winners": [
+      {
+        "strategy_id": "evo__sharpe_m_4ad31d43",
+        "log_wealth": 0.3483835343442328,
+        "cagr": 0.16746779590735827,
+        "sharpe": 1.110102939319106,
+        "deflated_sharpe": 0.5001352692737226,
+        "max_drawdown": -0.14802681359741443,
+        "avg_gross_exposure": 0.8891733266733266,
+        "pre_log_wealth": 0.3435127946398723,
+        "lockbox_log_wealth": 0.0048707397043604925,
+        "lockbox_cagr": 0.019673990261982244,
+        "plateau_ok": true,
+        "passed": true
+      }
+    ]
   },
   "llm_research": {
     "status": "OK",
-    "critique": "All three proposals target the LOW_VOL_POS_CURVE failures: dual\u2011momentum adds inverse shorting to curb drawdowns, macro\u2011rotator switches to defensive assets on VIX spikes or negative SPY trend, and regime\u2011CS momentum raises the VIX trigger and adds a hedge, improving resilience during volatility spikes.",
+    "critique": "All three proposals add volatility\u2011triggered hedges or dual\u2011momentum defenses, directly addressing the low\u2011volatility failures observed in recent tests.",
     "evaluated": [
       {
-        "strategy_id": "llm__dual_mom_885c0140",
-        "log_wealth": 0.47322807632676944,
-        "cagr": 0.23316534506230058,
-        "sharpe": 1.0158149578711486,
-        "deflated_sharpe": 0.4479237416177958,
-        "max_drawdown": -0.16932470383285558,
-        "avg_gross_exposure": 0.9953542392566781,
-        "pre_log_wealth": 0.5487017467140175,
-        "lockbox_log_wealth": -0.07547367038724816,
-        "lockbox_cagr": -0.26058406507019916,
+        "strategy_id": "llm__regime_c_9e2c0e1a",
+        "log_wealth": 0.6837415686148454,
+        "cagr": 0.3551134010025794,
+        "sharpe": 1.2881603659008438,
+        "deflated_sharpe": 0.6035243190352686,
+        "max_drawdown": -0.23636042305703775,
+        "avg_gross_exposure": 0.8715034965034965,
+        "pre_log_wealth": 0.7818131812647926,
+        "lockbox_log_wealth": -0.09807161264994722,
+        "lockbox_cagr": -0.32448941416865007,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Pure dual\u2011momentum on a 63\u2011day lookback captures the strongest upside while the inverse flag automatically shorts laggards, limiting drawdown in VIX spikes"
+        "rationale": "Blend long\u2011only equity momentum with a VIX\u2011triggered hedge to defensive assets, preserving upside in low\u2011vol bull markets while cutting exposure when volatility spikes"
       },
       {
-        "strategy_id": "llm__macro_ro_924e52a8",
-        "log_wealth": 0.030964475646036077,
-        "cagr": 0.013808079586792976,
-        "sharpe": 0.20462894414567465,
-        "deflated_sharpe": 0.08905997653155945,
-        "max_drawdown": -0.36955414944367393,
-        "avg_gross_exposure": 0.8475609756097561,
-        "pre_log_wealth": 0.29922465133127263,
-        "lockbox_log_wealth": -0.26826017568523586,
-        "lockbox_cagr": -0.6580328854197529,
+        "strategy_id": "llm__macro_ro_024d6215",
+        "log_wealth": 0.07939349120581868,
+        "cagr": 0.03591593434624962,
+        "sharpe": 0.2682772799015955,
+        "deflated_sharpe": 0.10574543253510021,
+        "max_drawdown": -0.32918974951785696,
+        "avg_gross_exposure": 0.7638986013986014,
+        "pre_log_wealth": 0.3077165537885897,
+        "lockbox_log_wealth": -0.22832306258277132,
+        "lockbox_cagr": -0.598798807405843,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Macro\u2011rotator that flips to SHY/GLD/UUP/SH/PSQ when VIX >22 or SPY trend turns negative, preserving capital in sell\u2011offs"
+        "rationale": "Macro\u2011driven rotator that stays long risk\u2011on ETFs in a rising market but flips to a basket of safe\u2011haven assets when VIX exceeds a threshold or SPY trends down"
       },
       {
-        "strategy_id": "llm__regime_c_ed321f3a",
-        "log_wealth": 0.19723663868116556,
-        "cagr": 0.0912814045133643,
-        "sharpe": 0.5561329745122143,
-        "deflated_sharpe": 0.20912085120679208,
-        "max_drawdown": -0.1370907569060955,
-        "avg_gross_exposure": 0.8946562135882965,
-        "pre_log_wealth": 0.1799161926103818,
-        "lockbox_log_wealth": 0.017320446070783438,
-        "lockbox_cagr": 0.07173816557375412,
+        "strategy_id": "llm__dual_mom_8490278c",
+        "log_wealth": 0.36773084824261787,
+        "cagr": 0.17754991015334975,
+        "sharpe": 0.7977694555341266,
+        "deflated_sharpe": 0.32772800486269615,
+        "max_drawdown": -0.20248375325753443,
+        "avg_gross_exposure": 0.9927156177156176,
+        "pre_log_wealth": 0.4239205974108963,
+        "lockbox_log_wealth": -0.05618974916827857,
+        "lockbox_cagr": -0.2012913129835162,
         "plateau_ok": true,
         "passed": false,
-        "rationale": "Regime\u2011CS momentum on ETFs with higher vix trigger and aggressive hedge to stay long the bull curve but rotate defensively when volatility spikes"
+        "rationale": "Dual\u2011momentum approach that selects the top\u2011performing equities but also takes inverse positions in the same universe when absolute momentum turns negative, providing a built\u2011in defensive overlay"
       }
     ]
   },
   "paper_execution": {
-    "trade_date": "2026-12-18",
-    "account_equity": 99370.93,
-    "target_gross_leverage": 1.2229,
-    "target_net_exposure": 1.2229,
+    "trade_date": "2026-12-21",
+    "account_equity": 98049.05,
+    "target_gross_leverage": 0.0,
+    "target_net_exposure": 0.0,
     "kelly_weights": {
-      "evo__sharpe_m_a24d13ab": 0.7876,
       "evo__sharpe_m_d6108c7a": 0.0,
       "evo__sharpe_m_dafd663c": 0.0,
       "evo__sharpe_m_2fe5a304": 0.0,
-      "evo__regime_c_7c1416c2": 1.2119
+      "evo__sharpe_m_4ad31d43": 0.0
     },
     "surviving_strategies": [
       {
-        "strategy_id": "evo__sharpe_m_a24d13ab",
-        "origin": "evo_math",
-        "cusum": 10.1564,
-        "log_wealth": 0.3890636988980169,
-        "cagr": 0.18804536494298918,
-        "sharpe": 1.246857767595272,
-        "deflated_sharpe": 0.88983710141072,
-        "max_drawdown": -0.09884296979892981,
-        "avg_gross_exposure": 0.9424506387921022,
-        "pre_log_wealth": 0.38151799875432807,
-        "lockbox_log_wealth": 0.007545700143687763,
-        "lockbox_cagr": 0.03064291885248771
-      },
-      {
         "strategy_id": "evo__sharpe_m_d6108c7a",
         "origin": "evo_math",
-        "cusum": 6.0923,
-        "log_wealth": 0.3842001741211404,
-        "cagr": 0.1854891063400339,
-        "sharpe": 1.202672013096438,
-        "deflated_sharpe": 0.8971922747748489,
-        "max_drawdown": -0.1601332313186038,
-        "avg_gross_exposure": 0.8980338476854156,
-        "pre_log_wealth": 0.3804836773400619,
-        "lockbox_log_wealth": 0.0037164967810790596,
-        "lockbox_cagr": 0.014977035509815106
+        "cusum": 4.9678,
+        "log_wealth": 0.3758634657017903,
+        "cagr": 0.18181386173418534,
+        "sharpe": 1.1806676673218046,
+        "deflated_sharpe": 0.8907943902936173,
+        "max_drawdown": -0.16013323131860357,
+        "avg_gross_exposure": 0.8987262737262737,
+        "pre_log_wealth": 0.3694634931641415,
+        "lockbox_log_wealth": 0.006399972537648798,
+        "lockbox_cagr": 0.025930381492534016
       },
       {
         "strategy_id": "evo__sharpe_m_dafd663c",
         "origin": "evo_math",
-        "cusum": 3.3688,
-        "log_wealth": 0.3985126803546414,
-        "cagr": 0.19302749805798292,
-        "sharpe": 1.2359555636077069,
-        "deflated_sharpe": 0.9077259548614209,
-        "max_drawdown": -0.1708860801742096,
-        "avg_gross_exposure": 0.9113987058237931,
-        "pre_log_wealth": 0.3827680663360782,
-        "lockbox_log_wealth": 0.015744614018563308,
-        "lockbox_cagr": 0.0650038946193221
+        "cusum": 2.2127,
+        "log_wealth": 0.3908266918317853,
+        "cagr": 0.18969949726250346,
+        "sharpe": 1.216009855265808,
+        "deflated_sharpe": 0.9022266640795065,
+        "max_drawdown": -0.17088608017421025,
+        "avg_gross_exposure": 0.912475024975025,
+        "pre_log_wealth": 0.3712227852864156,
+        "lockbox_log_wealth": 0.019603906545370278,
+        "lockbox_cagr": 0.08157209494469031
       },
       {
         "strategy_id": "evo__sharpe_m_2fe5a304",
         "origin": "evo_math",
-        "cusum": 3.9725,
-        "log_wealth": 0.36559210725057206,
-        "cagr": 0.17575942136685208,
-        "sharpe": 1.1684689771406256,
-        "deflated_sharpe": 0.8872040970103958,
-        "max_drawdown": -0.15701597184996097,
-        "avg_gross_exposure": 0.8943130910900946,
-        "pre_log_wealth": 0.35326273917158246,
-        "lockbox_log_wealth": 0.012329368078989612,
-        "lockbox_cagr": 0.05055381955780236
+        "cusum": 2.9397,
+        "log_wealth": 0.3567759823145265,
+        "cagr": 0.17183055522673296,
+        "sharpe": 1.1444964850876367,
+        "deflated_sharpe": 0.8798487864994398,
+        "max_drawdown": -0.15701597184995975,
+        "avg_gross_exposure": 0.8948676323676323,
+        "pre_log_wealth": 0.341598088691161,
+        "lockbox_log_wealth": 0.015177893623365449,
+        "lockbox_cagr": 0.06259239123611549
       },
       {
-        "strategy_id": "evo__regime_c_7c1416c2",
+        "strategy_id": "evo__sharpe_m_4ad31d43",
         "origin": "evo_math",
-        "cusum": 9.0378,
-        "log_wealth": 0.6647888765256341,
-        "cagr": 0.3423518575502069,
-        "sharpe": 1.1897396095928603,
-        "deflated_sharpe": 0.8905498873228217,
-        "max_drawdown": -0.232763220733473,
-        "avg_gross_exposure": 0.872822299651568,
-        "pre_log_wealth": 0.6654697220838771,
-        "lockbox_log_wealth": -0.000680845558243195,
-        "lockbox_cagr": -0.0027196771917570306
+        "cusum": 5.0717,
+        "log_wealth": 0.3483835343442328,
+        "cagr": 0.16746779590735827,
+        "sharpe": 1.110102939319106,
+        "deflated_sharpe": 0.8712259485892204,
+        "max_drawdown": -0.14802681359741443,
+        "avg_gross_exposure": 0.8891733266733266,
+        "pre_log_wealth": 0.3435127946398723,
+        "lockbox_log_wealth": 0.0048707397043604925,
+        "lockbox_cagr": 0.019673990261982244
       }
     ],
     "retired_now": [
-      "llm__regime_c_32be3070",
-      "llm__regime_c_837d3e29",
-      "evo__regime_c_d5abf9e0",
-      "evo__composit_8d89cbc6",
-      "llm__regime_c_20345e32",
-      "evo__sharpe_m_daf978d5",
-      "evo__composit_cead5ca2",
-      "evo__regime_c_32be3070",
-      "llm__regime_c_5cab6c7a",
-      "evo__regime_c_176a0a27",
-      "evo__composit_4a660bdf",
-      "evo__regime_c_a9eedd9c",
-      "evo__composit_9aa97fb9"
+      "evo__sharpe_m_a24d13ab",
+      "evo__regime_c_7c1416c2"
     ],
     "orders_submitted": [
       {
         "symbol": "ABNB",
         "side": "sell",
-        "qty": 4.0,
+        "qty": 5.0,
         "status": "accepted",
-        "order_id": "9c8d821f-d3bc-497b-9dc6-459ceff6aae2"
+        "order_id": "285c641b-edf9-4127-8efc-880591cad2be"
+      },
+      {
+        "symbol": "ANET",
+        "side": "sell",
+        "qty": 2.0,
+        "status": "accepted",
+        "order_id": "756307a6-0589-4e19-b65e-89bb49ee6782"
       },
       {
         "symbol": "COST",
         "side": "sell",
-        "qty": 1.0,
+        "qty": 2.0,
         "status": "accepted",
-        "order_id": "c1b5db3f-08bb-4f76-9e1d-b989ef211418"
+        "order_id": "e2a799ba-698a-43d5-834c-68a2770c2b4e"
       },
       {
         "symbol": "CRWD",
         "side": "sell",
         "qty": 2.0,
         "status": "accepted",
-        "order_id": "b5ea62d7-8bdf-40a6-b93a-11b81e52fbc5"
+        "order_id": "53a6ad28-6c0c-4008-adee-cbb77af7f4f1"
       },
       {
         "symbol": "DIS",
         "side": "sell",
-        "qty": 10.0,
+        "qty": 14.0,
         "status": "accepted",
-        "order_id": "fe5406f2-06d1-4bd4-887a-91bc8b3a35f3"
+        "order_id": "7e863837-f5ec-41c5-85c8-5380a1069461"
+      },
+      {
+        "symbol": "LLY",
+        "side": "sell",
+        "qty": 1.0,
+        "status": "accepted",
+        "order_id": "4832e8cf-b337-4144-a7d9-8f468b3ae7d9"
       },
       {
         "symbol": "META",
         "side": "sell",
         "qty": 1.0,
         "status": "accepted",
-        "order_id": "a08556c4-bda1-4222-bb27-77efe74235ef"
+        "order_id": "ab9199dd-4d39-474a-9f54-6624e54e3dba"
       },
       {
         "symbol": "NET",
         "side": "sell",
         "qty": 1.0,
         "status": "accepted",
-        "order_id": "a09aaa4d-8a23-4f6b-9762-ee91265accf8"
+        "order_id": "b08b8161-965e-4f85-8158-9bcfd5557336"
       },
       {
         "symbol": "PANW",
         "side": "sell",
         "qty": 1.0,
         "status": "accepted",
-        "order_id": "bc776c0f-e19c-4913-b608-e827a11c8048"
+        "order_id": "ab1bf980-6062-49cf-b423-a5cf5cde3ecd"
       },
       {
         "symbol": "PLTR",
         "side": "sell",
         "qty": 3.0,
         "status": "accepted",
-        "order_id": "e896089d-2fb5-4551-9cbb-00289fae5576"
+        "order_id": "b4243b19-39c9-4fcb-8a1b-a8f71fab7c97"
+      },
+      {
+        "symbol": "REGN",
+        "side": "sell",
+        "qty": 1.0,
+        "status": "accepted",
+        "order_id": "757a88b6-353b-4eb4-a73f-28d9a5e59f3a"
+      },
+      {
+        "symbol": "SHY",
+        "side": "sell",
+        "qty": 434.0,
+        "status": "accepted",
+        "order_id": "179a6534-e7ed-4902-a22c-fa53f31f9480"
       },
       {
         "symbol": "TSLA",
         "side": "sell",
-        "qty": 2.0,
+        "qty": 1.0,
         "status": "accepted",
-        "order_id": "461de2ca-f8e9-43aa-88d3-a51103eb5c7d"
+        "order_id": "e7a8e005-990c-4c70-a3a1-2cfa88a4d31f"
       },
       {
         "symbol": "UUP",
         "side": "sell",
-        "qty": 69.0,
+        "qty": 2007.0,
         "status": "accepted",
-        "order_id": "95db83a5-349d-4f24-894a-d27084dd1748"
-      },
-      {
-        "symbol": "ANET",
-        "side": "buy",
-        "qty": 2.0,
-        "status": "accepted",
-        "order_id": "50fa606f-c1ba-4f06-b467-a2c3372a9711"
-      },
-      {
-        "symbol": "SHY",
-        "side": "buy",
-        "qty": 58.0,
-        "status": "accepted",
-        "order_id": "b780feee-b273-43cf-b867-98b88c0cdde1"
+        "order_id": "80d57521-96e9-487a-bb02-01ec326f429d"
       },
       {
         "symbol": "XLRE",
-        "side": "buy",
+        "side": "sell",
         "qty": 294.0,
         "status": "accepted",
-        "order_id": "bcf76cbe-cd71-44e3-80e2-51f337278a26"
+        "order_id": "f2e2eab9-e4a8-4066-82b5-c814aff58a0f"
       }
     ],
     "current_positions": {
-      "ABNB": 9.0,
-      "COST": 3.0,
-      "CRWD": 4.0,
-      "DIS": 24.0,
+      "ABNB": 5.0,
+      "ANET": 2.0,
+      "COST": 2.0,
+      "CRWD": 2.0,
+      "DIS": 14.0,
       "LLY": 1.0,
-      "META": 2.0,
-      "NET": 2.0,
-      "PANW": 2.0,
-      "PLTR": 6.0,
+      "META": 1.0,
+      "NET": 1.0,
+      "PANW": 1.0,
+      "PLTR": 3.0,
       "REGN": 1.0,
-      "SHY": 376.0,
-      "TSLA": 3.0,
-      "UUP": 2076.0
+      "SHY": 434.0,
+      "TSLA": 1.0,
+      "UUP": 2007.0,
+      "XLRE": 294.0
     },
-    "top_targets": {
-      "ABNB": 0.0101,
-      "COST": 0.021,
-      "DIS": 0.0185,
-      "LLY": 0.0137,
-      "REGN": 0.0106,
-      "SHY": 0.3544,
-      "UUP": 0.616,
-      "XLRE": 0.1313
-    }
+    "top_targets": {}
   }
 }
